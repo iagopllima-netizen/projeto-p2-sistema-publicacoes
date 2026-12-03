@@ -1,0 +1,40 @@
+PROJETO P2 - ETAPA 1 IMPLEMENTADA NAS TELAS EXISTENTES
+
+Como executar:
+1. Coloque a pasta Projeto_P2_Iago_Gabriel em htdocs (XAMPP) ou no diretório do servidor PHP.
+2. Inicie o Apache.
+3. Abra publicacoes/main.php no navegador.
+
+O que foi implementado nas páginas existentes:
+- main.php: array, foreach já existentes; operadores aritméticos, incremento/decremento e ternário na contagem de acessos da sessão.
+- pagina_autor.php: validação com operadores lógicos, if/else e switch para interpretar o tipo de autor.
+- pagina_classificacao.php: while e operador ternário para exibir a quantidade.
+- pagina_convidado.php: for para listar convidados.
+- pagina_divulgacao.php: do/while e validação com operador lógico OR.
+- pagina_publicacao.php: soma, incremento e decremento na numeração/listagem.
+
+Os cadastros ficam guardados em $_SESSION para permitir visualizar os registros enquanto a sessão do navegador estiver ativa. Isso NÃO é banco de dados nem substitui a Etapa 2 (PDO/MySQL). Ao encerrar a sessão, os dados temporários podem desaparecer.
+
+ETAPA DO BANCO DE DADOS (SQL + PDO)
+1. Inicie Apache e MySQL no XAMPP.
+2. Abra http://localhost/phpmyadmin no navegador.
+3. Importe o arquivo banco/sistema_publicacoes.sql (aba Importar).
+   O script cria o banco sistema_publicacoes e suas seis tabelas.
+4. Confira as configurações em banco/conexao.php. No XAMPP padrão,
+   o usuário costuma ser root e a senha fica vazia.
+5. Para testar a conexão, abra:
+   http://localhost/Projeto_P2_Iago_Gabriel/Projeto_Publicacoes_Iago_Gabriel/publicacoes/banco/testar_conexao.php
+   Ajuste o endereço caso tenha colocado a pasta em outro local.
+
+ATENÇÃO SOBRE A INTEGRAÇÃO:
+- O arquivo SQL cria a estrutura do banco solicitada.
+- O arquivo conexao.php fornece a conexão PDO e testar_conexao.php permite
+  verificar se ela funciona.
+- As páginas de cadastro desta etapa continuam usando $_SESSION; elas ainda
+  não gravam, consultam, atualizam ou excluem registros no MySQL.
+- Para ligar os formulários ao banco, será necessário adaptar os campos e
+  operações das páginas ao esquema SQL. Por exemplo, o SQL atual guarda
+  autores com nome e id_classificacao, enquanto o formulário atual também
+  pede e-mail e tipo. Convidados no SQL têm nome e e-mail, e não têm os campos
+  tipo e instituição. Divulgação e Publicação também usam campos diferentes
+  dos formulários atuais.
